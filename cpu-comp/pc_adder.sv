@@ -7,8 +7,11 @@ module PC_ADDER(
 );
     logic[31:0] branch_pc;
     logic[31:0] add_pc;
-    assign branch_pc = curr_pc + imm;
-    assign add_pc = curr_pc + 4;
+    Adder BrAdd(.A(curr_pc), .B(imm), cin('0),
+                .Sum(branch_pc), .cout());
+    Adder AddPc(.A(curr_pc), .B(32'd4), cin('0),
+                .Sum(add_pc), .cout());
+    
     always_comb begin
         if (branch == 1 && zero_fg == 1) begin
             next_pc = branch_pc;

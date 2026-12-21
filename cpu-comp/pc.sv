@@ -3,7 +3,6 @@ module PC(
     input logic[31:0] next_pc,
     output logic[31:0] curr_pc
 );
-    always_ff @(posedge clk) begin: move_instr
-        curr_pc <= next_pc;
-    end: move_instr
+    Register RPC(.Q(curr_pc), .D(next_pc), .en(1'd1),
+                 .clk(clk));
 endmodule
