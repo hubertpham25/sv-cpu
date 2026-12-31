@@ -7,9 +7,9 @@ module PC_ADDER(
 );
     logic[31:0] branch_pc;
     logic[31:0] add_pc;
-    Adder BrAdd(.A(curr_pc), .B(imm), cin('0),
+    Adder BrAdd(.A(curr_pc), .B(imm), .cin(1'b0),
                 .Sum(branch_pc), .cout());
-    Adder AddPc(.A(curr_pc), .B(32'd4), cin('0),
+    Adder AddPc(.A(curr_pc), .B(32'd4), .cin(1'b0),
                 .Sum(add_pc), .cout());
     
     always_comb begin

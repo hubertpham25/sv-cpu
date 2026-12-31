@@ -1,10 +1,12 @@
 module pc_tb;
     logic clk;
+    logic reset;
     logic [31:0] next_pc;
     logic [31:0] curr_pc;
 
-    pc dut(
+    PC dut(
         .clk(clk),
+        .reset(reset),
         .next_pc(next_pc),
         .curr_pc(curr_pc)
     );
@@ -16,6 +18,10 @@ module pc_tb;
     end
 
     initial begin
+        // reset puts the PC at 0
+        reset = 1;
+        #1 reset = 0;
+
         // Test 1: normal sequential stepping, PC+4 each time
         next_pc = 32'd0;
         @(posedge clk);

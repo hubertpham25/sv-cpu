@@ -4,7 +4,7 @@ module Adder(
     output logic [31:0] Sum,
     output logic cout
 );
-    {cout, sum} = A+B+cin;
+    assign {cout, Sum} = A+B+cin;
 endmodule
 
 module Subtracter(
@@ -13,11 +13,11 @@ module Subtracter(
     output logic [31:0] Diff,
     output logic bout
 );
-    {diff, bout} = A-B-bin;
+    assign {bout, Diff} = A-B-bin;
 endmodule
 
 module Register(
-    input logic clk, reset, en
+    input logic clk, reset, en,
     input logic [31:0] D,
     output logic [31:0] Q
 );

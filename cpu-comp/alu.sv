@@ -13,7 +13,7 @@ module ALU(
             packages::OP_AND: result = a & b;
             packages::OP_OR: result = a | b;
             packages::OP_XOR: result = (a | b) & ~(a & b);
-            packages::OP_SLT: result = (a < b) ? 1:0;
+            packages::OP_SLT: result = ($signed(a) < $signed(b)) ? 1:0;
             default: result = 0;
         endcase
     end

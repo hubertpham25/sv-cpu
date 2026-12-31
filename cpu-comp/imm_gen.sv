@@ -8,8 +8,11 @@ module IMMED_GEN(
     logic [11:0] imm_11_0;
     logic [12:0] beq_imm;
     always_comb begin
+        // defaults so no latches are inferred
+        imm_11_0 = 0;
+        beq_imm = 0;
         case (opcode)
-            ADDI_OP: begin
+            ADDI_OP, LW_OP: begin // both I-type
                 imm_11_0 = instr[31:20];
                 immed_val = {{20{instr[31]}}, imm_11_0};
             end
