@@ -5,11 +5,11 @@ module pc_adder_tb;
     logic zero_flag;
     logic [31:0] next_pc;
 
-    pc_adder dut(
+    PC_ADDER dut(
         .curr_pc(curr_pc),
         .imm(imm),
         .branch(branch),
-        .zero_flag(zero_flag),
+        .zero_fg(zero_flag),
         .next_pc(next_pc)
     );
 
