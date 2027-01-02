@@ -1,5 +1,5 @@
 import packages::*;
-module CPU(input logic clk);
+module CPU(input logic clk, input logic reset);
     // output control unit wires
     logic[31:0] instr; 
     // ^ from instr_memory to control unit, shared between r1,r2 and w1 in register file
@@ -86,6 +86,7 @@ module CPU(input logic clk);
 
     PC pc_inst(
         .clk(clk),
+        .reset(reset),
         .next_pc(next_pc),
         .curr_pc(curr_pc)
     );

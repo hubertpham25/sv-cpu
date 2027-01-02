@@ -7,7 +7,7 @@ endpackage
 //Top level CPU
 import packages::*;
 import packages::*;
-module CPU(input logic clk);
+module CPU(input logic clk, input logic reset);
     // output control unit wires
     logic[31:0] instr; 
     // ^ from instr_memory to control unit, shared between r1,r2 and w1 in register file
@@ -94,6 +94,7 @@ module CPU(input logic clk);
 
     PC pc_inst(
         .clk(clk),
+        .reset(reset),
         .next_pc(next_pc),
         .curr_pc(curr_pc)
     );
@@ -118,7 +119,7 @@ module ALU(
             packages::OP_AND: result = a & b;
             packages::OP_OR: result = a | b;
             packages::OP_XOR: result = (a | b) & ~(a & b);
-            packages::OP_SLT: result = (a < b) ? 1:0;
+            packages::OP_SLT: result = ($signed(a) < $signed(b)) ? 1:0;
             default: result = 0;
         endcase
     end
@@ -265,8 +266,11 @@ module IMMED_GEN(
     logic [11:0] imm_11_0;
     logic [12:0] beq_imm;
     always_comb begin
+        // defaults so no latches are inferred
+        imm_11_0 = 0;
+        beq_imm = 0;
         case (opcode)
-            ADDI_OP: begin
+            ADDI_OP, LW_OP: begin // both I-type
                 imm_11_0 = instr[31:20];
                 immed_val = {{20{instr[31]}}, imm_11_0};
             end
@@ -323,11 +327,13 @@ endmodule
 
 module PC(
     input logic clk,
+    input logic reset, // async, active high: starts the PC at 0
     input logic[31:0] next_pc,
     output logic[31:0] curr_pc
 );
-    always_ff @(posedge clk) begin: move_instr
-        curr_pc <= next_pc;
+    always_ff @(posedge clk, posedge reset) begin: move_instr
+        if (reset) curr_pc <= 0;
+        else curr_pc <= next_pc;
     end: move_instr
 endmodule
 

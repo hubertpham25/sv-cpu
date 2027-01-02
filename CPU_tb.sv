@@ -1,8 +1,10 @@
 module CPU_tb;
     logic clk;
+    logic reset;
 
     CPU dut(
-        .clk(clk)
+        .clk(clk),
+        .reset(reset)
     );
 
     // clock generator
@@ -26,9 +28,15 @@ module CPU_tb;
     // mem[0] = 15
 
     initial begin
-        // run for enough cycles to execute all 9 instructions
+        // hold reset across one clock edge so the PC starts at 0
+        reset = 1;
+        @(negedge clk);
+        reset = 0;
+
+        // 8 of the 9 instructions execute (the branch skips one)
         // (single-cycle CPU: 1 instruction per clock edge)
-        repeat (12) @(posedge clk);
+        repeat (8) @(posedge clk);
+        #1; // let the last edge's writes settle
 
         $display("---- Final register values ----");
         $display("x1 = %d (expected 5)",  dut.regfile_inst.register_file[1]);
