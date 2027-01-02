@@ -6,7 +6,7 @@ module data_mem_tb;
     logic mem_wr;
     logic [31:0] result;
 
-    data_mem dut(
+    DATA_MEM dut(
         .addr(addr),
         .wr_data(wr_data),
         .clk(clk),
@@ -28,7 +28,7 @@ module data_mem_tb;
         addr = 6'd0;
         @(posedge clk);
         @(posedge clk);
-        $display("Read addr 0 (before write): result=%d (expected 0)", result);
+        $display("Read addr 0 (before write): result=%d (expected x or 0, never written)", result);
 
         // Test 2: write 42 into address 0
         mem_rd = 0;
